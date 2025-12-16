@@ -1,0 +1,28 @@
+{
+  "name": "IG Cleaner",
+  "description": "Fast and easy way to clean up your Instagram activity.",
+  "version": "0.2.3",
+  "manifest_version": 3,
+  "permissions": [ "storage"],
+  "host_permissions": ["https://www.instagram.com/*","https://extensionpay.com/*"],
+  "icons": {
+    "16": "logo_mark_16.png",
+    "48": "logo_mark_48.png",
+    "128": "logo_mark_128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": "logo_mark_128.png"
+  },
+  "content_scripts": [
+    {
+      "matches":  ["https://www.instagram.com/your_activity/interactions/likes/*"],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+
+    }
+  ],
+  "background":{
+    "service_worker": "src/background/background.ts"
+  }
+}
